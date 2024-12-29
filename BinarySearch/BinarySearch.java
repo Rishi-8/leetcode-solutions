@@ -1,31 +1,30 @@
-class BinarySearch{
-    String binarySearch(int[] list, int target){
+class BinarySearch {
+    int binarySearch(int[] array, int target){
         int first = 0;
-        int last = list.length;
+        int last = array.length - 1;
 
-        while(first <= last){
-            int midpoint = Math.floor((first + last)/2);
-
-            if(list[midpoint] == target){
-                return "The index of target is at " + midpoint;
+        while(first<=last){
+            int mid = (first + last)/2;
+            if(array[mid] == target){
+                return mid;
             }
-            else if(list[midpoint] < target){
-                first = midpoint + 1;
+            else{
+                if(array[mid]<target){
+                    first=mid+1;
+                }
+                else{
+                    last=mid-1;
+                }
             }
-            else {
-                last = midpoint - 1;
-            }
-        
-            return "target is not in the list";
         }
+
+        return -1;
     }
-}
 
-class Loader{
-    public static void main(String[] args) {
-        int[] alist = {1,2,3,4,5,7,8,9};
-
-        BinarySearch BS = new BinarySearch();
-        System.out.println(BS.binarySearch(alist, 3));
+    public static void main(String[] args){
+        int[] alist = {1,3,4,5,7,9,12,15,20};
+        BinarySearch bs = new BinarySearch();
+        int result = bs.binarySearch(alist, 9);
+        System.out.println(result);
     }
 }
